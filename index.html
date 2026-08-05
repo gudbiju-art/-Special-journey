@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Special Journey – Happy 70th Birthday</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#061018;font-family:Georgia,"Times New Roman",serif}
+body{display:grid;place-items:center;padding:10px;overflow-x:hidden}
+.card{position:relative;width:min(1536px,100%);aspect-ratio:1536/1024;overflow:hidden;border-radius:24px;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.62)}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:camera 24s ease-in-out infinite alternate;animation-play-state:paused}
+.started .scene{animation-play-state:running}
+@keyframes camera{from{transform:scale(1.01)}to{transform:scale(1.075) translate3d(-1.4%,-.7%,0)}}
+.sun{position:absolute;inset:-12%;pointer-events:none;background:radial-gradient(circle at 25% 33%,rgba(255,223,145,.55),transparent 18%),radial-gradient(circle at 33% 42%,rgba(255,155,35,.16),transparent 34%);mix-blend-mode:screen;opacity:.25;animation:sunPulse 4.5s ease-in-out infinite alternate;animation-play-state:paused}
+.started .sun{animation-play-state:running}
+@keyframes sunPulse{to{opacity:.66;transform:scale(1.03)}}
+.water{position:absolute;left:0;right:0;bottom:0;height:48%;pointer-events:none;overflow:hidden}
+.water:before,.water:after{content:"";position:absolute;left:-15%;width:130%;height:28%;border-radius:50%;border-top:1px solid rgba(255,255,255,.25);filter:blur(.5px);animation:ripple 7s linear infinite;animation-play-state:paused}
+.water:before{bottom:22%}.water:after{bottom:7%;opacity:.55;animation-duration:10s}
+.started .water:before,.started .water:after{animation-play-state:running}
+@keyframes ripple{from{transform:translateX(-3%) scaleX(1)}to{transform:translateX(3%) scaleX(1.06)}}
+.bird{position:absolute;z-index:4;font-size:clamp(18px,2vw,30px);opacity:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));animation:fly 12s linear infinite;animation-play-state:paused}
+.b1{top:18%;left:-5%;animation-delay:1s}.b2{top:27%;left:-10%;animation-delay:5s}
+.started .bird{opacity:.82;animation-play-state:running}
+@keyframes fly{from{transform:translateX(0) translateY(0) scale(.8)}to{transform:translateX(120vw) translateY(-25px) scale(1.05)}}
+.tele{position:absolute;right:2.5%;bottom:2.5%;width:17%;aspect-ratio:1/1;z-index:6;pointer-events:none}
+.lever{position:absolute;left:49%;top:48%;width:5.7%;height:43%;border-radius:999px;background:linear-gradient(90deg,#714416,#f6d78d 45%,#8b5920);box-shadow:0 3px 7px rgba(0,0,0,.55);transform-origin:50% 87%;transform:rotate(22deg)}
+.started .lever{animation:fullahead 3.2s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes fullahead{0%{transform:rotate(22deg)}28%{transform:rotate(4deg)}55%{transform:rotate(-22deg)}78%{transform:rotate(-52deg)}100%{transform:rotate(-43deg)}}
+.badge{position:absolute;right:5.5%;bottom:4.2%;z-index:7;opacity:0;transform:translateY(8px);padding:7px 11px;border-radius:999px;background:rgba(22,116,51,.92);border:1px solid rgba(255,255,255,.38);color:#fff;font:700 clamp(10px,1vw,14px) Arial,sans-serif;letter-spacing:.06em}
+.started .badge{animation:show .7s 2.6s forwards,glow 1.6s 3.3s ease-in-out infinite alternate}
+@keyframes show{to{opacity:1;transform:none}}@keyframes glow{to{box-shadow:0 0 24px rgba(47,216,93,.85)}}
+.welcome{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:linear-gradient(rgba(2,9,14,.32),rgba(2,9,14,.62));transition:opacity 1s ease,visibility 1s ease}
+.welcome.hidden{opacity:0;visibility:hidden}
+.box{text-align:center;padding:30px 32px;border:1px solid rgba(255,255,255,.5);border-radius:24px;background:rgba(4,16,24,.72);backdrop-filter:blur(12px);box-shadow:0 18px 55px rgba(0,0,0,.45)}
+.box h1{margin:0 0 12px;color:#fff4d6;font-size:clamp(32px,5vw,66px);font-weight:500}
+.box p{margin:0 0 22px;color:#f8e5b5;font:500 clamp(14px,1.6vw,20px) Arial,sans-serif}
+.open{border:1px solid rgba(255,255,255,.62);border-radius:999px;padding:14px 24px;background:linear-gradient(#b4873d,#76501e);color:#fff;font:700 16px Arial,sans-serif;cursor:pointer}
+.music{position:absolute;left:50%;bottom:1.6%;transform:translateX(-50%);z-index:9;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none}
+.started .music{animation:show .8s 4.4s forwards;pointer-events:auto}
+.play{border:0;border-radius:999px;padding:12px 18px;background:#1db954;color:white;font:700 15px Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 22px rgba(29,185,84,.75)}
+.note{color:white;background:rgba(0,0,0,.55);padding:7px 11px;border-radius:999px;font:600 12px Arial,sans-serif}
+.sound{position:absolute;top:15px;right:15px;z-index:9;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(4,14,22,.65);cursor:pointer;font-size:19px;opacity:0}
+.started .sound{opacity:1}
+@media(max-width:700px){body{padding:0}.card{width:100vw;border-radius:0}.box{margin:16px;padding:22px 20px}.music{bottom:.7%}.note{display:none}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+<img class="scene" src="background.jpg" alt="Golden lakeside birthday card">
+<div class="sun"></div><div class="water"></div>
+<div class="bird b1">⌁</div><div class="bird b2">⌁</div>
+<div class="tele"><div class="lever"></div></div><div class="badge">FULL AHEAD</div>
+<button class="sound" id="soundBtn" type="button" aria-label="Toggle wave sound">🔊</button>
+<div class="music">
+  <button class="play" id="playSong" type="button">▶ Play the song</button>
+  <span class="note">Upload your licensed file as song.mp3</span>
+</div>
+<section class="welcome" id="welcome">
+  <div class="box">
+    <h1>Welcome aboard, Captain…</h1>
+    <p>Your special voyage is ready to begin.</p>
+    <button class="open" id="openBtn" type="button">Begin the celebration ⚓</button>
+  </div>
+</section>
+<audio id="song" preload="metadata" src="song.mp3"></audio>
+<script>
+const card=document.getElementById('card');
+const welcome=document.getElementById('welcome');
+const openBtn=document.getElementById('openBtn');
+const soundBtn=document.getElementById('soundBtn');
+const playSong=document.getElementById('playSong');
+const song=document.getElementById('song');
+let ctx,master,noise,lfo,on=false;
+
+function waves(){
+  if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);
+    const b=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);
+    const d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    noise=ctx.createBufferSource();noise.buffer=b;noise.loop=true;
+    const low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=430;
+    const wg=ctx.createGain();wg.gain.value=.34;
+    lfo=ctx.createOscillator();lfo.frequency.value=.1;
+    const lg=ctx.createGain();lg.gain.value=.23;
+    lfo.connect(lg);lg.connect(wg.gain);
+    noise.connect(low);low.connect(wg);wg.connect(master);
+    noise.start();lfo.start();
+  }
+  if(ctx.state==='suspended')ctx.resume();
+  master.gain.setTargetAtTime(.04,ctx.currentTime,.6);
+  on=true;soundBtn.textContent='🔊';
+}
+function stopWaves(){
+  if(ctx&&master)master.gain.setTargetAtTime(.0001,ctx.currentTime,.35);
+  on=false;soundBtn.textContent='🔇';
+}
+openBtn.addEventListener('click',()=>{
+  welcome.classList.add('hidden');
+  card.classList.add('started');
+  waves();
+});
+soundBtn.addEventListener('click',()=>on?stopWaves():waves());
+playSong.addEventListener('click',async()=>{
+  try{
+    if(!song.paused){
+      song.pause();
+      playSong.textContent='▶ Play the song';
+      return;
+    }
+    await song.play();
+    playSong.textContent='❚❚ Pause';
+  }catch(e){
+    alert('Upload a legally obtained MP3 named song.mp3 in the same GitHub folder.');
+  }
+});
+song.addEventListener('ended',()=>playSong.textContent='▶ Play the song');
+</script>
+</main>
+</body>
+</html>
